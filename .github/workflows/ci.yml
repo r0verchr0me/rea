@@ -384,7 +384,7 @@ jobs:
     name: Real Apple artifact CLI/MCP E2E
     needs: [changes, build]
     if: needs.changes.outputs.apple == 'true'
-    runs-on: macos-15
+    runs-on: ${{ fromJSON(vars.FARID_M4 == 'enabled' && github.actor == 'r0verchr0me' && github.triggering_actor == 'r0verchr0me' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && '["self-hosted","macOS","ARM64","farid-m4"]' || '"macos-15"') }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
